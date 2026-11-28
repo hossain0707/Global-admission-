@@ -1,0 +1,2 @@
+# Global Admissions AI
+Korea-first admissions research pilot. Python API and static responsive frontend. No verified program-level dataset yet. Do not upload personal records. AI review accepts redacted text only after explicit consent and server configuration. No admission guarantees. Run `python -m unittest discover -s tests` for matching tests. Configure GROQ_API_KEY and GROQ_MODEL on Vercel; verify provider privacy and quota before enabling. Authentication, private storage, official data ingestion and production security review remain release blockers.
