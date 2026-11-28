@@ -1,42 +1,50 @@
-# Falvorn Global Admissions (FGA)
+<div align="center">
 
-**Your future. Beyond borders.** · Powered by Falvorn AI
+# FALVORN GLOBAL ADMISSIONS
 
-[Live research pilot](https://global-admissions-ai.vercel.app/) | [Architecture demo source](docs/architecture-demo.html) | [Architecture diagram](docs/architecture.svg)
+**Your future. Beyond borders.**
 
-![Animated isometric architecture](docs/architecture.svg)
+Korea-first international education discovery & student preparation.
 
-## Overview
-Korea-first international admissions research platform designed for evidence-based university discovery and private student assessment. The current release is a pilot, not a production admissions decision system.
+[Launch website](https://global-admissions-ai.vercel.app/) · [Explore architecture](https://global-admissions-ai.vercel.app/architecture) · [API](https://global-admissions-ai.vercel.app/api/index)
 
-## Implementation status
-| Capability | Status |
-|---|---|
-| Responsive web interface and Python FastAPI | Implemented |
-| City-filtered university discovery | Implemented: six unverified discovery leads |
-| Bulk local file selection and profile checklist | Implemented; files are not analyzed or uploaded |
-| PDF/DOCX extraction, OCR, LLM assessment | Planned |
-| Verified program, tuition and scholarship database | Planned |
-| Eligibility matching, authentication, private storage | Planned |
-| Production security and end-to-end validation | Pending |
+`Python` · `FastAPI` · `Vercel` · `Research pilot`
 
-## Architecture
-The animated SVG depicts the target architecture; dashed modules are planned. Open `docs/architecture-demo.html` locally in a browser for an interactive CSS perspective view and module descriptions. GitHub renders SVG images but may suppress animation; HTML scripts do not execute in GitHub's file viewer.
+</div>
 
-## Repository layout
-```
-api/index.py             FastAPI entry point and served homepage
-backend/universities.py  Discovery catalog and city filter
-frontend/index.html      Student interface source
-docs/architecture.svg    Animated isometric diagram
-docs/architecture-demo.html Interactive standalone demo
-tests/test_catalog.py    Catalog unit tests
-requirements.txt        Python dependencies
-vercel.json              Deployment configuration
-```
+![Animated isometric system architecture](docs/architecture.svg)
 
-## Local development
+## The experience
+
+FGA brings university discovery, a personal shortlist and bulk document preparation into one responsive workspace. The longer-term objective is evidence-based academic assessment and university matching for international applicants, starting with South Korea.
+
+| Discover | Prepare | Verify |
+| --- | --- | --- |
+| Search six university leads across four cities | Select multiple files in one place | Follow official university links |
+| Save leads to a session shortlist | Set degree, field and intake | Check preparation progress |
+| Filter by city and name | Remove files and detect duplicates | Treat unverified facts as unknown |
+
+**Release boundary:** This is a research pilot. Document content is not extracted or uploaded; AI, verified eligibility, scholarship and tuition matching, authentication and persistent storage are not enabled.
+
+## Interactive architecture
+
+[Open the architecture lab](https://global-admissions-ai.vercel.app/architecture) to explore modules in a CSS 3D perspective view. Implemented and planned modules are labeled explicitly. The animated SVG illustrates the conceptual system, not runtime telemetry; GitHub may suppress SVG animation. The HTML demo also runs locally from [docs/architecture-demo.html](docs/architecture-demo.html).
+
+## System design
+
+| Layer | Implemented today | Next release gate |
+| --- | --- | --- |
+| Student experience | Responsive interface, shortlist, bulk local files | Accessible browser tests |
+| Python API | Homepage, architecture lab, city catalog | Structured assessment API |
+| Document engine | File selection only | Validated PDF/DOCX extraction and OCR |
+| Evidence catalog | Six unverified leads | Official program and intake records |
+| AI & matching | Not enabled | Provider privacy, grounding and eligibility tests |
+| Data protection | No server document uploads | Auth, private storage, isolation, deletion |
+
+## Run locally
+
 Python 3.10+ recommended.
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -45,18 +53,42 @@ pip install uvicorn
 python -m uvicorn api.index:app --reload
 python -m unittest discover -s tests
 ```
-Open http://127.0.0.1:8000/. On Windows activate with `.venv\\Scripts\\activate`.
 
-## API
-- GET / — homepage
-- GET /api/index — discovery catalog
-- GET /api/index?city=Busan — city filter
+Open http://127.0.0.1:8000/. Windows activation: `.venv\\Scripts\\activate`.
 
-## Evidence and privacy
-Official source starting point: [Study in Korea](https://www.studyinkorea.go.kr/). Program-level requirements are not verified. Never infer eligibility from university names. Future records must include program, intake, official source and verification date. Do not upload sensitive records to an unverified service. No admission or visa guarantees.
+## API reference
 
-## Deployment and roadmap
-Current Vercel deployment uses direct source deployment; automatic GitHub integration remains unresolved. Proposed stack: Python document extraction, OCR, free-tier LLM, PostgreSQL and authentication. Provider privacy, quotas, security and hosting compatibility must be validated before activation. No paid services are required by the current pilot.
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | / | Student workspace |
+| GET | /architecture | Interactive architecture demo |
+| GET | /api/index | All discovery leads |
+| GET | /api/index?city=Busan | Filter by city |
+| GET | /health | Service status |
+
+## Repository map
+
+```text
+api/index.py                 FastAPI routes and packaged HTML
+backend/universities.py      Catalog and city filtering
+frontend/index.html          Student experience source
+docs/architecture.svg        Animated system visualization
+docs/architecture-demo.html  Interactive architecture lab
+tests/test_catalog.py        Catalog tests
+requirements.txt             Python dependencies
+vercel.json                  Deployment settings
+```
+
+The API embeds the HTML for serverless packaging; keep embedded and standalone sources synchronized when deploying.
+
+## Evidence, privacy & release gates
+
+- Study portal: [Study in Korea](https://www.studyinkorea.go.kr/). Exact program requirements must be checked with official intake notices.
+- No tuition, scholarship, eligibility or admission outcomes are inferred from discovery leads.
+- File selection is session-only; the browser does not send files to the API. File extension and size checks are UI controls, not security scanning.
+- Planned document processing, accounts, LLM and funding tools must pass privacy, security and evidence validation before activation.
+- Direct Vercel deployment is used while GitHub automatic deployment remains unresolved. No paid service is needed for this pilot.
 
 ## Ownership
-Falvorn AI branding. No open-source license is granted by this README; licensing terms remain to be confirmed by the repository owner.
+
+Powered by Falvorn AI. No open-source license is granted by this README. Licensing terms remain subject to confirmation by the repository owner.
